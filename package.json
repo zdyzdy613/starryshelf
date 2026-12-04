@@ -1,0 +1,105 @@
+{
+  "name": "starryshelf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "以 3D 星空呈现的个人知识图谱 —— 知识如星辰，阅读即点亮",
+  "author": "hongma",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zdyzdy613/starryshelf.git"
+  },
+  "homepage": "https://github.com/zdyzdy613/starryshelf#readme",
+  "bugs": {
+    "url": "https://github.com/zdyzdy613/starryshelf/issues"
+  },
+  "keywords": [
+    "knowledge-graph",
+    "3d",
+    "three.js",
+    "react-three-fiber",
+    "next.js",
+    "reading",
+    "starry-sky"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "start:lan": "node server.js",
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "electron:dev": "concurrently \"next dev\" \"wait-on http://localhost:3000 && electron .\"",
+    "electron:build": "npm run build && electron-builder",
+    "pwa:build": "next build",
+    "package:all": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "dev.starryshelf.app",
+    "productName": "StarryShelf",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon-512.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/icon-512.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "public/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.15.0",
+    "@react-three/drei": "^10.7.1",
+    "@react-three/fiber": "^9.4.2",
+    "@supabase/supabase-js": "^2.108.2",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^1.0.2",
+    "jose": "^5.10.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "^0.177.0",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie": "^1.0.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.177.0",
+    "concurrently": "^10.0.3",
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "prisma": "^6.15.0",
+    "tailwindcss": "^4",
+    "tsx": "^4.20.0",
+    "typescript": "^5",
+    "wait-on": "^9.0.10"
+  }
+}
