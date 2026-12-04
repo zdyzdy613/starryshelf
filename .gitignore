@@ -1,0 +1,51 @@
+# 依赖
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# 测试
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# 生产 / 打包产物
+/build
+/release/
+/dist/
+
+# 环境变量（仅保留模板）
+.env*
+!.env.example
+
+# 本地工具配置（含个人镜像源、本机路径，不入库）
+.npmrc
+.claude/settings.local.json
+.trellis/.developer
+
+# 部署平台本地状态
+.vercel
+.netlify
+deno.lock
+
+# 本地开发日志
+.dev-server*.log
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
